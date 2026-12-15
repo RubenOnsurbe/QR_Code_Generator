@@ -288,6 +288,25 @@ details[open] .faq-question::after { transform:rotate(45deg); }
 .footer-links a:hover, .footer-links a:focus-visible { color:var(--c-text); }
 .footer-copy { font-size:0.74rem; color:rgba(255,255,255,.5); }
 
+/* ---------- HUD / terminal ---------- */
+.hero, .features-section, .faq-section { position:relative; }
+.hud {
+  position:absolute; z-index:2; pointer-events:none;
+  font-family:var(--font-mono); font-size:0.66rem; font-weight:400;
+  letter-spacing:0.08em; color:var(--c-muted); opacity:0.7; white-space:nowrap;
+}
+.hud-tl { top:0.5rem; left:0.25rem; }
+.hud-tr { top:0.75rem; right:0.9rem; }
+.hud-br { bottom:0.5rem; right:0.25rem; }
+.hud-prompt {
+  font-family:var(--font-mono); font-size:0.8rem; font-weight:400;
+  color:var(--c-muted); margin-bottom:1rem;
+}
+.prompt-sym { color:var(--c-accent); margin-right:0.35rem; }
+.hero-badge { font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; }
+.size-readout { font-family:var(--font-mono); font-size:0.7rem; color:var(--c-muted); }
+.url-input { font-family:var(--font-mono); font-size:0.85rem; }
+
 /* ---------- Utility ---------- */
 .hidden { display:none !important; }
 

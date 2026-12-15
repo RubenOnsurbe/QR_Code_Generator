@@ -41,6 +41,7 @@ const clearBtn       = byId<HTMLButtonElement>('clearBtn');
 const inputHint      = byId<HTMLDivElement>('inputHint');
 const generateBtn    = byId<HTMLButtonElement>('generateBtn');
 const sizeButtons    = queryAll<HTMLButtonElement>('.size-btn');
+const sizeReadout    = byId<HTMLSpanElement>('sizeReadout');
 const colorPicker    = byId<HTMLInputElement>('colorPicker');
 const bgPicker       = byId<HTMLInputElement>('bgPicker');
 const colorPreview   = byId<HTMLSpanElement>('colorPreview');
@@ -108,6 +109,7 @@ sizeButtons.forEach(btn => {
     sizeButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     selectedSize = parseInt(btn.dataset.size ?? '300', 10);
+    sizeReadout.textContent = `${selectedSize} × ${selectedSize} px`;
     if (currentUrl) generateQR(currentUrl);
   });
 });
