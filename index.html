@@ -6,10 +6,7 @@
   <meta name="description" content="QR-RDEV: Genera codigos QR permanentes y personalizables. Estilos, colores, logo y mas. Sin backend, sin caducidad." />
   <title>QR-RDEV — Genera tu codigo QR al instante</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
 
@@ -18,14 +15,15 @@
   <div class="bg-orb orb-3"></div>
 
   <header class="header">
-    <div class="logo">
-      <span class="logo-icon">&#x2B21;</span>
-      <span class="logo-text">QR-<strong>RDEV</strong></span>
-    </div>
-    <nav class="nav-pills">
+    <a class="logo" href="/" aria-label="rohdev / qr, inicio">
+      <img class="logo-img" src="/rdev-logo.webp" width="28" height="28" alt="" />
+      <span class="logo-text">rohdev<span class="logo-sep">/</span><strong>qr</strong></span>
+    </a>
+    <nav class="nav-pills" aria-label="Secciones">
       <a href="#generator" class="nav-pill active">Generador</a>
-      <a href="#features" class="nav-pill">Caracteristicas</a>
+      <a href="#features" class="nav-pill">Características</a>
       <a href="#faq" class="nav-pill">FAQ</a>
+      <a href="https://tools.rohdev.es" class="nav-pill">← Todas las herramientas</a>
     </nav>
   </header>
 
@@ -291,12 +289,18 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div class="logo">
-        <span class="logo-icon">&#x2B21;</span>
-        <span class="logo-text">QR-<strong>RDEV</strong></span>
-      </div>
-      <p class="footer-tagline">Generado en tu navegador &middot; Sin servidores &middot; Sin caducidad</p>
-      <p class="footer-copy">&copy; 2026 QR-RDEV. Hecho con amor &mdash; 100% open source.</p>
+      <a class="logo" href="/" aria-label="rohdev / qr, inicio">
+        <img class="logo-img" src="/rdev-logo.webp" width="28" height="28" alt="" />
+        <span class="logo-text">rohdev<span class="logo-sep">/</span><strong>qr</strong></span>
+      </a>
+      <p class="footer-tagline">Hecho por Ruben Onsurbe · rohdev.es</p>
+      <nav class="footer-links" aria-label="Enlaces del pie">
+        <a href="https://github.com/RubenOnsurbe" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/rohdev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://tools.rohdev.es">tools.rohdev.es</a>
+        <a href="/privacidad">Privacidad</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 rohdev</p>
     </div>
   </footer>
 

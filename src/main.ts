@@ -10,6 +10,12 @@ import QRCodeStyling, {
   type DotType,
   type Options,
 } from 'qr-code-styling';
+// Fuentes autoalojadas: solo los pesos que se usan
+import '@fontsource/onest/latin-400.css';
+import '@fontsource/onest/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import './styles/tokens.css';
 import './styles/main.css';
 
 /* ---- Helpers DOM ---- */

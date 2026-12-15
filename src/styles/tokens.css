@@ -1,0 +1,20 @@
+/* ===========================
+   Tokens de marca · rohdev.es
+   No cambiar valores sin revisar la marca.
+   =========================== */
+
+:root {
+  --brand-primary:   #0ea5e9;
+  --brand-accent:    #8b5cf6;
+  --brand-accent-2:  #ec4899;
+  --brand-bg:        #050810;
+  --brand-text:      #ffffff;
+  --brand-gradient:  linear-gradient(135deg, #0ea5e9, #8b5cf6, #ec4899);
+
+  /* Rojo reservado exclusivamente para errores de validación */
+  --brand-error:     #ef4444;
+  --brand-success:   #22c55e;
+
+  --font-body: 'Onest', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
