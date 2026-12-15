@@ -153,7 +153,8 @@
           <div class="option-group full-width">
             <label class="option-label">Logo en el centro <span class="option-badge">Opcional</span></label>
             <div class="logo-upload-area" id="logoUploadArea">
-              <input type="file" id="logoFileInput" accept="image/*" class="file-input-hidden" aria-label="Seleccionar logo" />
+              <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="file-input-hidden" aria-label="Seleccionar logo" />
+              <p class="field-error hidden" id="logoError" role="alert"></p>
               <div class="logo-upload-idle" id="logoUploadIdle">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                 <span>Subir imagen (PNG, SVG, JPG)</span>

@@ -433,3 +433,18 @@ details[open] .faq-question::after { transform:rotate(45deg); }
   .style-btn svg { width: 20px; height: 20px; }
 }
 
+
+/* ---------- Errores de campo (logo) ---------- */
+.field-error { font-size:0.78rem; color:var(--brand-error); padding:0 1rem 0.7rem; line-height:1.5; position:relative; z-index:2; }
+
+/* ---------- Páginas legales y 404 ---------- */
+.legal { max-width:720px; margin:0 auto; padding:6rem 1.25rem 4rem; position:relative; z-index:1; }
+.legal h1 { font-size:clamp(1.8rem,5vw,2.6rem); font-weight:700; letter-spacing:-0.03em; margin-bottom:0.5rem; }
+.legal h2 { font-size:1.1rem; font-weight:700; margin:2rem 0 0.6rem; }
+.legal p, .legal li { color:var(--c-muted); font-size:0.95rem; line-height:1.75; margin-bottom:0.7rem; }
+.legal ul { padding-left:1.2rem; }
+.legal a { color:var(--c-accent-3); }
+.legal .lead { color:var(--c-text); font-size:1.05rem; }
+.legal .meta { font-family:var(--font-mono); font-size:0.75rem; color:var(--c-muted); }
+.legal .btn-link { display:inline-flex; margin-top:1.5rem; padding:0.7rem 1.1rem; background:var(--brand-gradient); color:var(--brand-bg); border-radius:var(--radius-sm); font-weight:700; text-decoration:none; }
+.not-found-code { font-family:var(--font-mono); font-size:clamp(3rem,12vw,6rem); font-weight:500; line-height:1; background:var(--brand-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }

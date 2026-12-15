@@ -5,6 +5,8 @@
    =========================== */
 
 import { inject } from '@vercel/analytics';
+import { validateUrl } from './url';
+import { validateLogoFile, readLogoFile } from './logo';
 import QRCodeStyling, {
   type CornerDotType,
   type CornerSquareType,
@@ -58,6 +60,7 @@ const logoUploadIdle    = byId<HTMLDivElement>('logoUploadIdle');
 const logoUploadPreview = byId<HTMLDivElement>('logoUploadPreview');
 const logoPreviewImg    = byId<HTMLImageElement>('logoPreviewImg');
 const logoFileName      = byId<HTMLSpanElement>('logoFileName');
+const logoError         = byId<HTMLParagraphElement>('logoError');
 const removeLogoBtn     = byId<HTMLButtonElement>('removeLogoBtn');
 const qrResult       = byId<HTMLDivElement>('qrResult');
 const qrContainer    = byId<HTMLDivElement>('qrContainer');
@@ -99,21 +102,6 @@ function isDotType(value: string | undefined): value is DotType {
 
 function isCornerType(value: string | undefined): value is CornerSquareType {
   return CORNER_TYPES.some(t => t === value);
-}
-
-function isValidUrl(str: string): boolean {
-  try {
-    const u = new URL(str);
-    return u.protocol === 'http:' || u.protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
-
-function normalizeUrl(str: string): string {
-  let out = str.trim();
-  if (out && !/^https?:\/\//i.test(out)) out = 'https://' + out;
-  return out;
 }
 
 /* ---- Tamaño ---- */
@@ -166,31 +154,47 @@ pickLogoBtn.addEventListener('click', e => {
 
 logoFileInput.addEventListener('change', () => {
   const file = logoFileInput.files?.[0];
-  if (file) handleLogoFile(file);
+  if (file) void handleLogoFile(file);
   logoFileInput.value = '';
 });
 
 removeLogoBtn.addEventListener('click', () => {
   logoDataUrl = null;
+  clearLogoError();
   logoPreviewImg.src = '';
   logoUploadPreview.classList.add('hidden');
   logoUploadIdle.classList.remove('hidden');
   if (currentUrl) generateQR(currentUrl);
 });
 
-function handleLogoFile(file: File): void {
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const result = ev.target?.result;
-    if (typeof result !== 'string') return;
-    logoDataUrl = result;
-    logoPreviewImg.src = logoDataUrl;
-    logoFileName.textContent = file.name;
-    logoUploadIdle.classList.add('hidden');
-    logoUploadPreview.classList.remove('hidden');
-    if (currentUrl) generateQR(currentUrl);
-  };
-  reader.readAsDataURL(file);
+function showLogoError(msg: string): void {
+  logoError.textContent = msg;
+  logoError.classList.remove('hidden');
+}
+
+function clearLogoError(): void {
+  logoError.textContent = '';
+  logoError.classList.add('hidden');
+}
+
+async function handleLogoFile(file: File): Promise<void> {
+  const problem = validateLogoFile(file);
+  if (problem) {
+    showLogoError(problem);
+    return;
+  }
+  try {
+    logoDataUrl = await readLogoFile(file);
+  } catch {
+    showLogoError('No se pudo leer el archivo. Prueba con otra imagen.');
+    return;
+  }
+  clearLogoError();
+  logoPreviewImg.src = logoDataUrl;
+  logoFileName.textContent = file.name;
+  logoUploadIdle.classList.add('hidden');
+  logoUploadPreview.classList.remove('hidden');
+  if (currentUrl) generateQR(currentUrl);
 }
 
 /* ---- Campo URL ---- */
@@ -221,22 +225,19 @@ clearBtn.addEventListener('click', () => {
 generateBtn.addEventListener('click', handleGenerate);
 
 function handleGenerate(): void {
-  const raw = urlInput.value.trim();
-  if (!raw) {
-    showInputError('Por favor, introduce un enlace antes de continuar.');
-    urlInput.focus();
+  const result = validateUrl(urlInput.value);
+  if (!result.ok) {
+    showInputError(result.error);
+    if (!urlInput.value.trim()) urlInput.focus();
     return;
   }
-  const url = normalizeUrl(raw);
-  if (!isValidUrl(url)) {
-    showInputError('El enlace no es válido. Asegúrate de usar https://...');
-    urlInput.classList.add('error');
-  urlInput.setAttribute('aria-invalid', 'true');
-    return;
-  }
-  urlInput.value = url;
-  currentUrl = url;
-  generateQR(url);
+  // Éxito: se retira cualquier aviso de error anterior
+  urlInput.classList.remove('error');
+  urlInput.removeAttribute('aria-invalid');
+  resetHint();
+  urlInput.value = result.url;
+  currentUrl = result.url;
+  generateQR(result.url);
 }
 
 function showInputError(msg: string): void {
@@ -297,8 +298,15 @@ function generateQR(url: string): void {
     };
   }
 
-  qrCodeInstance = new QRCodeStyling(options);
-  qrCodeInstance.append(qrContainer);
+  try {
+    qrCodeInstance = new QRCodeStyling(options);
+    qrCodeInstance.append(qrContainer);
+  } catch {
+    qrCodeInstance = null;
+    qrResult.classList.add('hidden');
+    showInputError('No se pudo generar el código QR. Inténtalo de nuevo.');
+    return;
+  }
   qrContainer.setAttribute('role', 'img');
   qrContainer.setAttribute('aria-label', `Código QR para ${url}`);
 
@@ -320,14 +328,18 @@ editBtn.addEventListener('click', () => {
 });
 
 /* ---- Descargas ---- */
+function downloadFailed(): void {
+  showInputError('No se pudo descargar el archivo. Inténtalo de nuevo.');
+}
+
 downloadPngBtn.addEventListener('click', () => {
   if (!qrCodeInstance) return;
-  void qrCodeInstance.download({ name: 'qr-rdev', extension: 'png' });
+  qrCodeInstance.download({ name: 'qr-rdev', extension: 'png' }).catch(downloadFailed);
 });
 
 downloadSvgBtn.addEventListener('click', () => {
   if (!qrCodeInstance) return;
-  void qrCodeInstance.download({ name: 'qr-rdev', extension: 'svg' });
+  qrCodeInstance.download({ name: 'qr-rdev', extension: 'svg' }).catch(downloadFailed);
 });
 
 /* ---- Copiar URL ---- */
