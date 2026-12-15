@@ -1,0 +1,354 @@
+/* ===========================
+   qr.rohdev.es — src/main.ts
+   100% frontend, sin backend.
+   Usa: qr-code-styling (npm)
+   =========================== */
+
+import QRCodeStyling, {
+  type CornerDotType,
+  type CornerSquareType,
+  type DotType,
+  type Options,
+} from 'qr-code-styling';
+import './styles/main.css';
+
+/* ---- Helpers DOM ---- */
+function byId<T extends HTMLElement>(id: string): T {
+  const el = document.getElementById(id);
+  if (!el) throw new Error(`Elemento #${id} no encontrado`);
+  return el as T;
+}
+
+function queryAll<T extends HTMLElement>(selector: string): T[] {
+  return Array.from(document.querySelectorAll<T>(selector));
+}
+
+function queryOne<T extends HTMLElement>(selector: string): T {
+  const el = document.querySelector<T>(selector);
+  if (!el) throw new Error(`Elemento ${selector} no encontrado`);
+  return el;
+}
+
+/* ---- DOM refs ---- */
+const urlInput       = byId<HTMLInputElement>('urlInput');
+const clearBtn       = byId<HTMLButtonElement>('clearBtn');
+const inputHint      = byId<HTMLDivElement>('inputHint');
+const generateBtn    = byId<HTMLButtonElement>('generateBtn');
+const sizeButtons    = queryAll<HTMLButtonElement>('.size-btn');
+const colorPicker    = byId<HTMLInputElement>('colorPicker');
+const bgPicker       = byId<HTMLInputElement>('bgPicker');
+const colorPreview   = byId<HTMLSpanElement>('colorPreview');
+const bgPreview      = byId<HTMLSpanElement>('bgPreview');
+const dotStyleBtns   = queryAll<HTMLButtonElement>('#dotStyleButtons .style-btn');
+const cornerBtns     = queryAll<HTMLButtonElement>('#cornerStyleButtons .style-btn');
+const logoFileInput  = byId<HTMLInputElement>('logoFileInput');
+const pickLogoBtn    = byId<HTMLButtonElement>('pickLogoBtn');
+const logoUploadIdle    = byId<HTMLDivElement>('logoUploadIdle');
+const logoUploadPreview = byId<HTMLDivElement>('logoUploadPreview');
+const logoPreviewImg    = byId<HTMLImageElement>('logoPreviewImg');
+const logoFileName      = byId<HTMLSpanElement>('logoFileName');
+const removeLogoBtn     = byId<HTMLButtonElement>('removeLogoBtn');
+const qrResult       = byId<HTMLDivElement>('qrResult');
+const qrContainer    = byId<HTMLDivElement>('qrContainer');
+const qrUrlDisplay   = byId<HTMLDivElement>('qrUrlDisplay');
+const editBtn        = byId<HTMLButtonElement>('editBtn');
+const downloadPngBtn = byId<HTMLButtonElement>('downloadPngBtn');
+const downloadSvgBtn = byId<HTMLButtonElement>('downloadSvgBtn');
+const copyUrlBtn     = byId<HTMLButtonElement>('copyUrlBtn');
+const copyBtnText    = byId<HTMLSpanElement>('copyBtnText');
+const colorLabel     = queryOne<HTMLLabelElement>('label[for="colorPicker"]');
+const bgLabel        = queryOne<HTMLLabelElement>('label[for="bgPicker"]');
+
+/* ---- Estado ---- */
+const DOT_TYPES: readonly DotType[] = ['square', 'rounded', 'dots', 'extra-rounded', 'classy', 'classy-rounded'];
+const CORNER_TYPES: readonly CornerSquareType[] = ['square', 'extra-rounded', 'dot'];
+
+let selectedSize: number = 300;
+let qrColor: string = '#000000';
+let qrBg: string = '#ffffff';
+let dotStyle: DotType = 'square';
+let cornerStyle: CornerSquareType = 'square';
+let logoDataUrl: string | null = null;
+let currentUrl: string = '';
+let qrCodeInstance: QRCodeStyling | null = null;
+
+/* ---- Utilidades ---- */
+function isDotType(value: string | undefined): value is DotType {
+  return DOT_TYPES.some(t => t === value);
+}
+
+function isCornerType(value: string | undefined): value is CornerSquareType {
+  return CORNER_TYPES.some(t => t === value);
+}
+
+function isValidUrl(str: string): boolean {
+  try {
+    const u = new URL(str);
+    return u.protocol === 'http:' || u.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function normalizeUrl(str: string): string {
+  let out = str.trim();
+  if (out && !/^https?:\/\//i.test(out)) out = 'https://' + out;
+  return out;
+}
+
+/* ---- Tamaño ---- */
+sizeButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    sizeButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSize = parseInt(btn.dataset.size ?? '300', 10);
+    if (currentUrl) generateQR(currentUrl);
+  });
+});
+
+/* ---- Colores ---- */
+colorPicker.addEventListener('input', () => {
+  qrColor = colorPicker.value;
+  colorPreview.style.background = qrColor;
+  if (currentUrl) generateQR(currentUrl);
+});
+bgPicker.addEventListener('input', () => {
+  qrBg = bgPicker.value;
+  bgPreview.style.background = qrBg;
+  if (currentUrl) generateQR(currentUrl);
+});
+colorLabel.addEventListener('click', () => colorPicker.click());
+bgLabel.addEventListener('click', () => bgPicker.click());
+
+/* ---- Estilo de puntos ---- */
+dotStyleBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    dotStyleBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (isDotType(btn.dataset.style)) dotStyle = btn.dataset.style;
+    if (currentUrl) generateQR(currentUrl);
+  });
+});
+
+/* ---- Estilo de esquinas ---- */
+cornerBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    cornerBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (isCornerType(btn.dataset.style)) cornerStyle = btn.dataset.style;
+    if (currentUrl) generateQR(currentUrl);
+  });
+});
+
+/* ---- Logo ---- */
+pickLogoBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  logoFileInput.click();
+});
+
+logoFileInput.addEventListener('change', () => {
+  const file = logoFileInput.files?.[0];
+  if (file) handleLogoFile(file);
+  logoFileInput.value = '';
+});
+
+removeLogoBtn.addEventListener('click', () => {
+  logoDataUrl = null;
+  logoPreviewImg.src = '';
+  logoUploadPreview.classList.add('hidden');
+  logoUploadIdle.classList.remove('hidden');
+  if (currentUrl) generateQR(currentUrl);
+});
+
+function handleLogoFile(file: File): void {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const result = ev.target?.result;
+    if (typeof result !== 'string') return;
+    logoDataUrl = result;
+    logoPreviewImg.src = logoDataUrl;
+    logoFileName.textContent = file.name;
+    logoUploadIdle.classList.add('hidden');
+    logoUploadPreview.classList.remove('hidden');
+    if (currentUrl) generateQR(currentUrl);
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ---- Campo URL ---- */
+function resetHint(): void {
+  inputHint.textContent = 'Escribe o pega un enlace para comenzar';
+  inputHint.classList.remove('error-text');
+}
+
+urlInput.addEventListener('input', () => {
+  clearBtn.classList.toggle('visible', urlInput.value.trim().length > 0);
+  urlInput.classList.remove('error');
+  resetHint();
+});
+urlInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleGenerate();
+});
+clearBtn.addEventListener('click', () => {
+  urlInput.value = '';
+  urlInput.classList.remove('error');
+  clearBtn.classList.remove('visible');
+  resetHint();
+  urlInput.focus();
+});
+
+/* ---- Generar ---- */
+generateBtn.addEventListener('click', handleGenerate);
+
+function handleGenerate(): void {
+  const raw = urlInput.value.trim();
+  if (!raw) {
+    showInputError('Por favor, introduce un enlace antes de continuar.');
+    urlInput.focus();
+    return;
+  }
+  const url = normalizeUrl(raw);
+  if (!isValidUrl(url)) {
+    showInputError('El enlace no es válido. Asegúrate de usar https://...');
+    urlInput.classList.add('error');
+    return;
+  }
+  urlInput.value = url;
+  currentUrl = url;
+  generateQR(url);
+}
+
+function showInputError(msg: string): void {
+  inputHint.textContent = msg;
+  inputHint.classList.add('error-text');
+  urlInput.classList.add('error');
+  urlInput.animate([
+    { transform: 'translateX(0)' }, { transform: 'translateX(-5px)' },
+    { transform: 'translateX(5px)' }, { transform: 'translateX(-4px)' },
+    { transform: 'translateX(4px)' }, { transform: 'translateX(0)' },
+  ], { duration: 320, easing: 'ease-in-out' });
+}
+
+function cornerDotFor(style: CornerSquareType): CornerDotType {
+  if (style === 'dot') return 'dot';
+  if (style === 'extra-rounded') return 'dot';
+  return 'square';
+}
+
+function generateQR(url: string): void {
+  qrContainer.replaceChildren();
+
+  const options: Options = {
+    width: selectedSize,
+    height: selectedSize,
+    type: 'canvas',
+    data: url,
+    dotsOptions: {
+      color: qrColor,
+      type: dotStyle,
+    },
+    backgroundOptions: {
+      color: qrBg,
+    },
+    cornersSquareOptions: {
+      type: cornerStyle,
+      color: qrColor,
+    },
+    cornersDotOptions: {
+      type: cornerDotFor(cornerStyle),
+      color: qrColor,
+    },
+    qrOptions: {
+      errorCorrectionLevel: 'H', // Máximo: permite el logo sin perder legibilidad
+    },
+  };
+
+  // El logo solo se añade si hay uno cargado
+  if (logoDataUrl) {
+    options.image = logoDataUrl;
+    options.imageOptions = {
+      hideBackgroundDots: true,
+      imageSize: 0.35, // 35 % del tamaño del QR
+      margin: 6,
+    };
+  }
+
+  qrCodeInstance = new QRCodeStyling(options);
+  qrCodeInstance.append(qrContainer);
+
+  qrUrlDisplay.textContent = url;
+  qrResult.classList.remove('hidden');
+  copyBtnText.textContent = 'Copiar URL';
+  copyUrlBtn.classList.remove('success');
+
+  setTimeout(() => {
+    qrResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 120);
+}
+
+/* ---- Editar ---- */
+editBtn.addEventListener('click', () => {
+  urlInput.focus();
+  urlInput.select();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ---- Descargas ---- */
+downloadPngBtn.addEventListener('click', () => {
+  if (!qrCodeInstance) return;
+  void qrCodeInstance.download({ name: 'qr-rdev', extension: 'png' });
+});
+
+downloadSvgBtn.addEventListener('click', () => {
+  if (!qrCodeInstance) return;
+  void qrCodeInstance.download({ name: 'qr-rdev', extension: 'svg' });
+});
+
+/* ---- Copiar URL ---- */
+function showCopied(): void {
+  copyBtnText.textContent = 'Copiado!';
+  copyUrlBtn.classList.add('success');
+  setTimeout(() => {
+    copyBtnText.textContent = 'Copiar URL';
+    copyUrlBtn.classList.remove('success');
+  }, 2000);
+}
+
+function fallbackCopy(text: string): void {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showCopied();
+  } catch {
+    /* sin acción: el navegador no permite copiar */
+  }
+  document.body.removeChild(ta);
+}
+
+copyUrlBtn.addEventListener('click', () => {
+  if (!currentUrl) return;
+  const text = currentUrl;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(showCopied, () => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+});
+
+/* ---- Navegación activa al hacer scroll ---- */
+const sections = queryAll<HTMLElement>('section[id]');
+const navLinks = queryAll<HTMLAnchorElement>('.nav-pill');
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector<HTMLAnchorElement>(`.nav-pill[href="#${entry.target.id}"]`);
+      a?.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => navObserver.observe(s));

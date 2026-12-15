@@ -1,0 +1,20 @@
+{
+  "name": "qr-rohdev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Generador de códigos QR personalizados · rohdev.es",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "qr-code-styling": "^1.9.2"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
