@@ -4,6 +4,7 @@
    Usa: qr-code-styling (npm)
    =========================== */
 
+import { inject } from '@vercel/analytics';
 import QRCodeStyling, {
   type CornerDotType,
   type CornerSquareType,
@@ -17,6 +18,9 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import './styles/tokens.css';
 import './styles/main.css';
+
+// Vercel Analytics: sin cookies, sin script en línea
+inject();
 
 /* ---- Helpers DOM ---- */
 function byId<T extends HTMLElement>(id: string): T {
