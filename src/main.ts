@@ -7,6 +7,7 @@
 import { inject } from '@vercel/analytics';
 import { validateUrl } from './url';
 import { validateLogoFile, readLogoFile } from './logo';
+import { initCursor } from './cursor';
 import QRCodeStyling, {
   type CornerDotType,
   type CornerSquareType,
@@ -23,6 +24,7 @@ import './styles/main.css';
 
 // Vercel Analytics: sin cookies, sin script en línea
 inject();
+initCursor();
 
 /* ---- Helpers DOM ---- */
 function byId<T extends HTMLElement>(id: string): T {

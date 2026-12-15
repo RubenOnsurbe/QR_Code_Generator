@@ -447,3 +447,50 @@ details[open] .faq-question::after { transform:rotate(45deg); }
 .legal .meta { font-family:var(--font-mono); font-size:0.75rem; color:var(--c-muted); }
 .legal .btn-link { display:inline-flex; margin-top:1.5rem; padding:0.7rem 1.1rem; background:var(--brand-gradient); color:var(--brand-bg); border-radius:var(--radius-sm); font-weight:700; text-decoration:none; }
 .not-found-code { font-family:var(--font-mono); font-size:clamp(3rem,12vw,6rem); font-weight:500; line-height:1; background:var(--brand-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+/* ---------- Cursor tipo escáner (como rohdev.es) ---------- */
+.crosshair { position:fixed; top:0; left:0; width:56px; height:56px; margin:-28px 0 0 -28px; pointer-events:none; z-index:99999; opacity:0; transition:opacity .3s; will-change:transform; }
+.crosshair.visible { opacity:1; }
+.ch-svg { display:block; width:56px; height:56px; }
+.ch-coords { position:absolute; top:36px; left:36px; display:flex; flex-direction:column; gap:1px; font-family:var(--font-mono); font-size:7px; color:rgba(14,165,233,.55); white-space:nowrap; letter-spacing:.05em; line-height:1.4; }
+.ch-label { position:absolute; bottom:36px; right:36px; font-family:var(--font-mono); font-size:6px; color:rgba(14,165,233,.4); letter-spacing:.15em; }
+.crosshair.hovering .ch-brackets { stroke:#8b5cf6; }
+.crosshair.hovering .ch-outer-ring { stroke:rgba(139,92,246,.6); }
+.crosshair.hovering .ch-inner-ring { stroke:rgba(139,92,246,.4); }
+.crosshair.hovering .ch-coords { color:rgba(139,92,246,.8); }
+.crosshair.clicking .ch-svg { filter:brightness(2); }
+.crosshair.visible .ch-outer-ring,
+.crosshair.visible .ch-inner-ring { transform-origin:0 0; }
+.crosshair.visible .ch-outer-ring { animation:ch-spin 12s linear infinite; }
+.crosshair.visible .ch-inner-ring { animation:ch-spin-rev 8s linear infinite; }
+.crosshair.visible .ch-dot-pulse { transform-origin:0 0; animation:ch-pulse 2s ease-in-out infinite; }
+.crosshair.visible .ch-scan { animation:ch-scan-move 2.4s ease-in-out infinite; }
+.crosshair.visible .ch-label { animation:ch-blink 1.6s step-end infinite; }
+@keyframes ch-spin { to { transform:rotate(360deg); } }
+@keyframes ch-spin-rev { to { transform:rotate(-360deg); } }
+@keyframes ch-pulse { 0%,100% { transform:scale(1); opacity:.3; } 50% { transform:scale(1.8); opacity:.1; } }
+@keyframes ch-scan-move { 0% { transform:translateY(0); opacity:.6; } 50% { transform:translateY(40px); opacity:.2; } 100% { transform:translateY(0); opacity:.6; } }
+@keyframes ch-blink { 0%,100% { opacity:.5; } 50% { opacity:.15; } }
+.cursor-glow { position:fixed; top:0; left:0; width:480px; height:480px; border-radius:50%; pointer-events:none; z-index:0; opacity:0; transition:opacity .3s; background:radial-gradient(circle,rgba(14,165,233,.07) 0%,transparent 70%); will-change:transform; }
+.cursor-glow.visible { opacity:1; }
+/* Cursor nativo oculto solo en dispositivos con ratón fino */
+@media (hover:hover) and (pointer:fine) {
+  html.has-crosshair, html.has-crosshair * { cursor:none !important; }
+}
+@media (hover:none), (pointer:coarse) {
+  .crosshair, .cursor-glow { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crosshair.visible *, .crosshair.visible { animation:none !important; }
+}
+
+/* ---------- Cabecera y pie al estilo de rohdev.es ---------- */
+.header { background:rgba(0,0,0,0.6); border-bottom:1px solid rgba(255,255,255,0.1); }
+.logo-img { width:40px; height:40px; border:2px solid rgba(14,165,233,.5); border-radius:10px; box-shadow:0 0 16px rgba(14,165,233,.25); transition:transform .3s, border-color .3s; }
+.logo:hover .logo-img, .logo:focus-visible .logo-img { transform:scale(1.08); border-color:var(--brand-primary); }
+.logo-text { font-size:1rem; }
+.nav-pill { padding:0.5rem 0.75rem; border-radius:0; color:rgba(255,255,255,0.8); font-size:0.875rem; }
+.nav-pill:hover, .nav-pill.active, .nav-pill:focus-visible { color:var(--brand-primary); background:none; }
+.footer-links { gap:0.5rem; }
+.footer-links a { display:inline-flex; align-items:center; padding:0.5rem 0.75rem; font-size:0.75rem; color:var(--c-text); border:1px solid rgba(14,165,233,.3); border-radius:8px; background:linear-gradient(135deg,rgba(14,165,233,.08),rgba(236,72,153,.08)); transition:transform .2s, border-color .2s, box-shadow .2s; }
+.footer-links a:hover, .footer-links a:focus-visible { color:var(--c-text); border-color:rgba(14,165,233,.6); transform:scale(1.05); box-shadow:0 8px 24px rgba(14,165,233,.25); }

@@ -44,6 +44,27 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
+  <!-- Cursor tipo escáner (decorativo, aria-hidden) -->
+  <div id="crosshair" class="crosshair" aria-hidden="true">
+    <svg class="ch-svg" viewBox="-28 -28 56 56" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+      <circle class="ch-outer-ring" cx="0" cy="0" r="20" fill="none" stroke="rgba(14,165,233,0.3)" stroke-width="0.7" stroke-dasharray="6 3"></circle>
+      <circle class="ch-inner-ring" cx="0" cy="0" r="12" fill="none" stroke="rgba(14,165,233,0.18)" stroke-width="0.5" stroke-dasharray="2 5"></circle>
+      <path class="ch-brackets" d="M-20,-14 L-20,-20 L-14,-20" fill="none" stroke="rgba(14,165,233,0.8)" stroke-width="1" stroke-linecap="round"></path>
+      <path class="ch-brackets" d="M14,-20 L20,-20 L20,-14" fill="none" stroke="rgba(14,165,233,0.8)" stroke-width="1" stroke-linecap="round"></path>
+      <path class="ch-brackets" d="M20,14 L20,20 L14,20" fill="none" stroke="rgba(14,165,233,0.8)" stroke-width="1" stroke-linecap="round"></path>
+      <path class="ch-brackets" d="M-14,20 L-20,20 L-20,14" fill="none" stroke="rgba(14,165,233,0.8)" stroke-width="1" stroke-linecap="round"></path>
+      <line x1="-20" y1="0" x2="-5" y2="0" stroke="rgba(14,165,233,0.5)" stroke-width="0.7"></line>
+      <line x1="5" y1="0" x2="20" y2="0" stroke="rgba(14,165,233,0.5)" stroke-width="0.7"></line>
+      <line x1="0" y1="-20" x2="0" y2="-5" stroke="rgba(14,165,233,0.5)" stroke-width="0.7"></line>
+      <line x1="0" y1="5" x2="0" y2="20" stroke="rgba(14,165,233,0.5)" stroke-width="0.7"></line>
+      <circle class="ch-dot-pulse" cx="0" cy="0" r="3" fill="none" stroke="rgba(14,165,233,0.25)" stroke-width="0.7"></circle>
+      <circle cx="0" cy="0" r="1.2" fill="#0ea5e9"></circle>
+      <line class="ch-scan" x1="-20" y1="-20" x2="20" y2="-20" stroke="rgba(14,165,233,0.4)" stroke-width="0.5"></line>
+    </svg>
+    <div class="ch-coords"><span id="ch-x">X:0000</span><span id="ch-y">Y:0000</span></div>
+    <div class="ch-label">SCAN</div>
+  </div>
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
@@ -58,7 +79,6 @@
       <a href="#generator" class="nav-pill active">Generador</a>
       <a href="#features" class="nav-pill">Características</a>
       <a href="#faq" class="nav-pill">FAQ</a>
-      <a href="https://tools.rohdev.es" class="nav-pill">← Todas las herramientas</a>
     </nav>
   </header>
 
