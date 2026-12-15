@@ -292,6 +292,8 @@ function generateQR(url: string): void {
       hideBackgroundDots: true,
       imageSize: 0.35, // 35 % del tamaño del QR
       margin: 6,
+      // Sin XHR interna: la CSP solo permite data: en img-src, no en connect-src
+      saveAsBlob: false,
     };
   }
 
