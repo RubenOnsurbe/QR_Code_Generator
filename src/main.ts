@@ -80,6 +80,15 @@ let currentUrl: string = '';
 let qrCodeInstance: QRCodeStyling | null = null;
 
 /* ---- Utilidades ---- */
+/** Marca como activo el botón indicado y actualiza aria-pressed. */
+function setPressed(buttons: HTMLButtonElement[], active: HTMLButtonElement): void {
+  buttons.forEach(b => {
+    const on = b === active;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+
 function isDotType(value: string | undefined): value is DotType {
   return DOT_TYPES.some(t => t === value);
 }
@@ -106,8 +115,7 @@ function normalizeUrl(str: string): string {
 /* ---- Tamaño ---- */
 sizeButtons.forEach(btn => {
   btn.addEventListener('click', () => {
-    sizeButtons.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    setPressed(sizeButtons, btn);
     selectedSize = parseInt(btn.dataset.size ?? '300', 10);
     sizeReadout.textContent = `${selectedSize} × ${selectedSize} px`;
     if (currentUrl) generateQR(currentUrl);
@@ -131,8 +139,7 @@ bgLabel.addEventListener('click', () => bgPicker.click());
 /* ---- Estilo de puntos ---- */
 dotStyleBtns.forEach(btn => {
   btn.addEventListener('click', () => {
-    dotStyleBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    setPressed(dotStyleBtns, btn);
     if (isDotType(btn.dataset.style)) dotStyle = btn.dataset.style;
     if (currentUrl) generateQR(currentUrl);
   });
@@ -141,8 +148,7 @@ dotStyleBtns.forEach(btn => {
 /* ---- Estilo de esquinas ---- */
 cornerBtns.forEach(btn => {
   btn.addEventListener('click', () => {
-    cornerBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    setPressed(cornerBtns, btn);
     if (isCornerType(btn.dataset.style)) cornerStyle = btn.dataset.style;
     if (currentUrl) generateQR(currentUrl);
   });
@@ -192,6 +198,7 @@ function resetHint(): void {
 urlInput.addEventListener('input', () => {
   clearBtn.classList.toggle('visible', urlInput.value.trim().length > 0);
   urlInput.classList.remove('error');
+  urlInput.removeAttribute('aria-invalid');
   resetHint();
 });
 urlInput.addEventListener('keydown', e => {
@@ -200,6 +207,7 @@ urlInput.addEventListener('keydown', e => {
 clearBtn.addEventListener('click', () => {
   urlInput.value = '';
   urlInput.classList.remove('error');
+  urlInput.removeAttribute('aria-invalid');
   clearBtn.classList.remove('visible');
   resetHint();
   urlInput.focus();
@@ -219,6 +227,7 @@ function handleGenerate(): void {
   if (!isValidUrl(url)) {
     showInputError('El enlace no es válido. Asegúrate de usar https://...');
     urlInput.classList.add('error');
+  urlInput.setAttribute('aria-invalid', 'true');
     return;
   }
   urlInput.value = url;
@@ -230,6 +239,7 @@ function showInputError(msg: string): void {
   inputHint.textContent = msg;
   inputHint.classList.add('error-text');
   urlInput.classList.add('error');
+  urlInput.setAttribute('aria-invalid', 'true');
   urlInput.animate([
     { transform: 'translateX(0)' }, { transform: 'translateX(-5px)' },
     { transform: 'translateX(5px)' }, { transform: 'translateX(-4px)' },
@@ -283,6 +293,8 @@ function generateQR(url: string): void {
 
   qrCodeInstance = new QRCodeStyling(options);
   qrCodeInstance.append(qrContainer);
+  qrContainer.setAttribute('role', 'img');
+  qrContainer.setAttribute('aria-label', `Código QR para ${url}`);
 
   qrUrlDisplay.textContent = url;
   qrResult.classList.remove('hidden');
@@ -314,7 +326,7 @@ downloadSvgBtn.addEventListener('click', () => {
 
 /* ---- Copiar URL ---- */
 function showCopied(): void {
-  copyBtnText.textContent = 'Copiado!';
+  copyBtnText.textContent = '¡Copiado!';
   copyUrlBtn.classList.add('success');
   setTimeout(() => {
     copyBtnText.textContent = 'Copiar URL';
