@@ -21,7 +21,7 @@
   --shadow:     0 0 0 1px rgba(255,255,255,0.07), 0 24px 60px rgba(0,0,0,0.5);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
 
 body {
   font-family: 'Onest', system-ui, sans-serif;
@@ -32,25 +32,60 @@ body {
   line-height: 1.6;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Cabecera (igual que wifi.rohdev.es) ---------- */
 .header {
-  position: fixed; top:0; left:0; right:0; z-index:100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0.8rem 1.5rem;
-  background: rgba(5,8,16,0.92);
-  border-bottom: 1px solid var(--c-border-2);
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(0,0,0,0.4);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
 }
-.logo { display:flex; align-items:center; gap:0.5rem; flex-shrink:0; color:inherit; text-decoration:none; }
-.logo-img { width:28px; height:28px; border-radius:8px; border:1px solid var(--c-border); object-fit:cover; flex-shrink:0; }
-.logo-text { font-size:1.05rem; font-weight:700; letter-spacing:-0.01em; white-space:nowrap; }
-.logo-sep { color:var(--c-muted); font-weight:400; margin:0 0.2rem; }
-.logo-text strong { font-weight:700; background:var(--brand-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-.nav-pills { display:flex; gap:0.1rem; }
-.nav-pill { text-decoration:none; color:var(--c-muted); font-size:0.8rem; font-weight:400; padding:0.32rem 0.7rem; border-radius:999px; transition:all var(--tr); white-space:nowrap; }
-.nav-pill:hover, .nav-pill.active { color:var(--c-text); background:rgba(255,255,255,0.08); }
+.header-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 1120px; margin: 0 auto;
+  padding: 1rem 1rem;
+}
+.logo { flex-shrink: 0; display: inline-flex; border-radius: 0.5rem; }
+.logo-img {
+  display: block; width: 56px; height: 56px; object-fit: cover;
+  border-radius: 0.5rem; border: 2px solid rgba(6,182,212,0.5);
+  box-shadow: 0 10px 15px -3px rgba(6,182,212,0.2), 0 4px 6px -4px rgba(6,182,212,0.2);
+  transition: all .3s cubic-bezier(0.4,0,0.2,1);
+}
+.logo:hover .logo-img, .logo:focus-visible .logo-img { border-color: #22d3ee; transform: scale(1.1); }
+.menu-toggle {
+  display: none; padding: 0.75rem; background: none; border: 0;
+  color: #fff; cursor: pointer; transition: color .15s;
+}
+.menu-toggle:hover { color: #22d3ee; }
+.menu-toggle svg { display: block; width: 1.5rem; height: 1.5rem; }
+.nav { display: flex; flex-direction: row; gap: 0.25rem; }
+.nav-link {
+  position: relative; padding: 0.5rem 0.75rem;
+  font-size: 0.875rem; line-height: 1.25rem; font-weight: 500;
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  transition: color .15s cubic-bezier(0.4,0,0.2,1);
+}
+.nav-link:hover { color: #22d3ee; }
+.nav-link::after {
+  content: ""; position: absolute; bottom: 4px; left: 50%;
+  transform: translate(-50%) scaleX(0); width: 60%; height: 2px;
+  background: linear-gradient(90deg, #22d3ee, #818cf8); border-radius: 9999px;
+  transition: transform .25s ease, opacity .25s ease; opacity: 0;
+  box-shadow: 0 0 8px #22d3eeb3;
+}
+.nav-link.nav-active { color: #22d3ee; }
+.nav-link.nav-active::after { transform: translate(-50%) scaleX(1); opacity: 1; }
+@media (min-width: 768px) {
+  .header-inner { padding: 1rem 1.5rem; }
+}
+@media (max-width: 767px) {
+  .menu-toggle { display: block; }
+  .nav { display: none; width: 100%; flex-direction: column; }
+  .nav.open { display: flex; }
+}
 
 /* ---------- Main ---------- */
-main { position:relative; z-index:1; padding-top:4.5rem; }
+main { position:relative; z-index:1; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -267,14 +302,6 @@ details[open] .faq-question::after { transform:rotate(45deg); }
 .faq-answer { padding:0 1.2rem 1rem; font-size:0.86rem; color:var(--c-muted); line-height:1.7; font-weight:400; }
 
 /* ---------- Footer ---------- */
-.footer { border-top:1px solid var(--c-border-2); padding:2.5rem 1rem; text-align:center; position:relative; z-index:1; }
-.footer-inner { max-width:600px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:0.6rem; }
-.footer .logo { justify-content:center; }
-.footer-tagline { font-size:0.84rem; color:var(--c-muted); font-weight:400; }
-.footer-links { display:flex; flex-wrap:wrap; justify-content:center; gap:0.4rem 1.1rem; font-size:0.84rem; }
-.footer-links a { color:var(--c-muted); text-decoration:none; transition:color var(--tr); }
-.footer-links a:hover, .footer-links a:focus-visible { color:var(--c-text); }
-.footer-copy { font-size:0.74rem; color:rgba(255,255,255,.5); }
 
 /* ---------- Accesibilidad: foco visible ---------- */
 :focus-visible { outline:2px solid var(--c-accent); outline-offset:3px; }
@@ -323,11 +350,6 @@ details[open] .faq-question::after { transform:rotate(45deg); }
 }
 
 @media (max-width: 600px) {
-  /* ---- Header ---- */
-  .header { padding: 0.65rem 0.85rem; gap: 0.35rem; }
-  .logo-text { font-size: 0.9rem; }
-  .nav-pill { font-size: 0.68rem; padding: 0.26rem 0.45rem; }
-
   /* ---- Hero ---- */
   .hero { padding: 2.5rem 0.85rem 3rem; }
   .hero-badge { font-size: 0.68rem; padding: 0.26rem 0.7rem; }
@@ -412,7 +434,6 @@ details[open] .faq-question::after { transform:rotate(45deg); }
 
 @media (max-width: 380px) {
   .hero-title { font-size: 1.75rem; }
-  .nav-pill { font-size: 0.62rem; padding: 0.22rem 0.38rem; }
   .action-buttons { grid-template-columns: 1fr; }
   .style-btn { padding: 0.42rem 0.25rem; }
   .style-btn svg { width: 20px; height: 20px; }
@@ -423,7 +444,7 @@ details[open] .faq-question::after { transform:rotate(45deg); }
 .field-error { font-size:0.78rem; color:var(--brand-error); padding:0 1rem 0.7rem; line-height:1.5; position:relative; z-index:2; }
 
 /* ---------- Páginas legales y 404 ---------- */
-.legal { max-width:720px; margin:0 auto; padding:6rem 1.25rem 4rem; position:relative; z-index:1; }
+.legal { max-width:720px; margin:0 auto; padding:3rem 1.25rem 4rem; position:relative; z-index:1; }
 .legal h1 { font-size:clamp(1.8rem,5vw,2.6rem); font-weight:700; letter-spacing:-0.03em; margin-bottom:0.5rem; }
 .legal h2 { font-size:1.1rem; font-weight:700; margin:2rem 0 0.6rem; }
 .legal p, .legal li { color:var(--c-muted); font-size:0.95rem; line-height:1.75; margin-bottom:0.7rem; }
@@ -470,16 +491,37 @@ details[open] .faq-question::after { transform:rotate(45deg); }
   .crosshair.visible *, .crosshair.visible { animation:none !important; }
 }
 
-/* ---------- Cabecera y pie al estilo de rohdev.es ---------- */
-.header { background:rgba(0,0,0,0.6); border-bottom:1px solid rgba(255,255,255,0.1); }
-.logo-img { width:40px; height:40px; border:2px solid rgba(14,165,233,.5); border-radius:10px; box-shadow:0 0 16px rgba(14,165,233,.25); transition:transform .3s, border-color .3s; }
-.logo:hover .logo-img, .logo:focus-visible .logo-img { transform:scale(1.08); border-color:var(--brand-primary); }
-.logo-text { font-size:1rem; }
-.nav-pill { padding:0.5rem 0.75rem; border-radius:0; color:rgba(255,255,255,0.8); font-size:0.875rem; }
-.nav-pill:hover, .nav-pill.active, .nav-pill:focus-visible { color:var(--brand-primary); background:none; }
-.footer-links { gap:0.5rem; }
-.footer-links a { display:inline-flex; align-items:center; padding:0.5rem 0.75rem; font-size:0.75rem; color:var(--c-text); border:1px solid rgba(14,165,233,.3); border-radius:8px; background:linear-gradient(135deg,rgba(14,165,233,.08),rgba(236,72,153,.08)); transition:transform .2s, border-color .2s, box-shadow .2s; }
-.footer-links a:hover, .footer-links a:focus-visible { color:var(--c-text); border-color:rgba(14,165,233,.6); transform:scale(1.05); box-shadow:0 8px 24px rgba(14,165,233,.25); }
+/* ---------- Pie (igual que wifi.rohdev.es) ---------- */
+.footer {
+  position: relative; z-index: 1;
+  width: calc(100% - 2rem); max-width: 1120px;
+  margin: 5rem auto 2.5rem;
+  border-radius: 1rem; border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  transition: border-color .3s cubic-bezier(0.4,0,0.2,1);
+}
+.footer:hover { border-color: rgba(255,255,255,0.2); }
+.footer-inner { width: 100%; max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
+.footer-copy { display: block; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: rgba(255,255,255,0.6); }
+.footer-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+  margin: 1.25rem 0 0; padding: 0; list-style: none;
+  font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: rgba(255,255,255,0.7);
+}
+.footer-links a {
+  display: inline-block; color: inherit; text-decoration: none;
+  transition: color .3s cubic-bezier(0.4,0,0.2,1), transform .3s cubic-bezier(0.4,0,0.2,1);
+}
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--brand-primary); transform: scale(1.05); }
+.footer-sep { color: rgba(255,255,255,0.2); }
+@media (min-width: 640px) { .footer-copy { text-align: center; } }
+@media (min-width: 768px) {
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; }
+  .footer-links { margin-top: 0; gap: 0.5rem; }
+  .footer-copy { text-align: left; }
+}
 
 /* ---------- Fondo: degradados estáticos (sustituyen a los orbes animados) ---------- */
 body {

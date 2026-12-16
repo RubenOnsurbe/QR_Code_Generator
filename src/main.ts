@@ -21,6 +21,7 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import './styles/tokens.css';
 import './styles/main.css';
+import './header';
 
 // Vercel Analytics: sin cookies, sin script en línea
 inject();
@@ -381,13 +382,14 @@ copyUrlBtn.addEventListener('click', () => {
 
 /* ---- Navegación activa al hacer scroll ---- */
 const sections = queryAll<HTMLElement>('section[id]');
-const navLinks = queryAll<HTMLAnchorElement>('.nav-pill');
+const navLinks = queryAll<HTMLAnchorElement>('.nav-link');
 const navObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      navLinks.forEach(l => l.classList.remove('active'));
-      const a = document.querySelector<HTMLAnchorElement>(`.nav-pill[href="#${entry.target.id}"]`);
-      a?.classList.add('active');
+      const a = document.querySelector<HTMLAnchorElement>(`.nav-link[href="#${entry.target.id}"]`);
+      if (!a) return;
+      navLinks.forEach(l => l.classList.remove('nav-active'));
+      a.classList.add('nav-active');
     }
   });
 }, { threshold: 0.4 });
