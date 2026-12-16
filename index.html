@@ -83,271 +83,227 @@
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="generator">
-      <span class="hud hud-tl" aria-hidden="true">X:0000 Y:0000</span>
-      <span class="hud hud-br" aria-hidden="true">SCAN</span>
-      <p class="hud-prompt" aria-hidden="true"><span class="prompt-sym">$</span> qr --generate</p>
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        100 % EN TU NAVEGADOR &middot; SIN REGISTRO &middot; SIN CADUCIDAD
-      </div>
-      <h1 class="hero-title">
-        Convierte cualquier<br />
-        <span class="gradient-text">enlace en un QR</span><br />
-        en segundos
-      </h1>
-      <p class="hero-subtitle">
-        Genera códigos QR permanentes y personalizados directamente en tu navegador.
-        Sin servidores, sin límites, sin que expiren jamás.
-      </p>
+  <main id="contenido">
+    <section class="section" id="generator">
+      <p class="eyebrow">$ qr --generate</p>
+      <h1 class="title-xl">Convierte cualquier enlace en un código QR</h1>
+      <p class="lead">Pega un enlace, elige colores y estilo, y descarga tu código QR en PNG o SVG.</p>
+      <p class="note">Todo ocurre en tu navegador. La URL y el logo no salen de tu equipo y el código no caduca nunca.</p>
 
-      <!-- Generator Card -->
-      <div class="card generator-card">
+      <div class="gen-grid">
+        <div class="gen-form">
 
-        <!-- URL -->
-        <div class="input-group">
-          <label for="urlInput" class="input-label">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            URL o enlace
-          </label>
-          <div class="input-wrapper">
-            <input type="url" id="urlInput" class="url-input" aria-describedby="inputHint" placeholder="https://tudominio.com/página" autocomplete="off" spellcheck="false" />
-            <button class="clear-btn" id="clearBtn" aria-label="Limpiar">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-          </div>
-          <div class="input-hint" id="inputHint" aria-live="polite">Escribe o pega un enlace para comenzar</div>
-        </div>
-
-        <div class="options-grid">
-
-          <!-- Size -->
-          <div class="option-group">
-            <label class="option-label">Tamaño</label>
-            <div class="size-buttons" id="sizeButtons" role="group" aria-label="Tamaño del QR">
-              <button class="size-btn" aria-pressed="false" data-size="200">S</button>
-              <button class="size-btn active" aria-pressed="true" data-size="300">M</button>
-              <button class="size-btn" aria-pressed="false" data-size="400">L</button>
-              <button class="size-btn" aria-pressed="false" data-size="512">XL</button>
+          <!-- URL -->
+          <div>
+            <label for="urlInput" class="field-label">URL o enlace</label>
+            <div class="input-wrapper">
+              <input type="url" id="urlInput" class="field url-input" aria-describedby="inputHint" placeholder="https://tudominio.com/página" autocomplete="off" spellcheck="false" />
+              <button class="clear-btn" id="clearBtn" type="button" aria-label="Limpiar">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
             </div>
-            <span class="size-readout" id="sizeReadout">300 × 300 px</span>
+            <div class="input-hint" id="inputHint" aria-live="polite">Escribe o pega un enlace para comenzar.</div>
           </div>
 
-          <!-- Colors -->
-          <div class="option-group">
-            <label class="option-label">Colores</label>
-            <div class="color-row">
-              <div class="color-item">
-                <label class="color-swatch-label" for="colorPicker">
-                  <input type="color" id="colorPicker" value="#000000" class="color-picker" aria-label="Color del QR" />
+          <div class="row-2">
+            <!-- Tamaño -->
+            <div>
+              <p class="field-label" id="size-label">Tamaño</p>
+              <div class="segments segments-4" id="sizeButtons" role="group" aria-labelledby="size-label">
+                <button type="button" class="segment size-btn" aria-pressed="false" data-size="200">S</button>
+                <button type="button" class="segment size-btn active" aria-pressed="true" data-size="300">M</button>
+                <button type="button" class="segment size-btn" aria-pressed="false" data-size="400">L</button>
+                <button type="button" class="segment size-btn" aria-pressed="false" data-size="512">XL</button>
+              </div>
+              <span class="size-readout" id="sizeReadout">300 × 300 px</span>
+            </div>
+
+            <!-- Colores -->
+            <div>
+              <p class="field-label">Colores</p>
+              <div class="color-row">
+                <label class="color-item" for="colorPicker">
+                  <input type="color" id="colorPicker" value="#000000" class="color-picker" />
                   <span class="color-preview" id="colorPreview"></span>
+                  <span class="color-name">QR</span>
                 </label>
-                <span class="color-name">QR</span>
-              </div>
-              <div class="color-item">
-                <label class="color-swatch-label" for="bgPicker">
-                  <input type="color" id="bgPicker" value="#ffffff" class="color-picker" aria-label="Color de fondo" />
+                <label class="color-item" for="bgPicker">
+                  <input type="color" id="bgPicker" value="#ffffff" class="color-picker" />
                   <span class="color-preview" id="bgPreview"></span>
+                  <span class="color-name">Fondo</span>
                 </label>
-                <span class="color-name">Fondo</span>
               </div>
             </div>
           </div>
 
-          <!-- Dot style -->
-          <div class="option-group full-width">
-            <label class="option-label">Estilo de puntos</label>
-            <div class="style-buttons" id="dotStyleButtons" role="group" aria-label="Estilo de puntos">
-              <button class="style-btn active" aria-pressed="true" data-style="square" title="Cuadrado">
-                <svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="4" width="8" height="8"/><rect x="16" y="4" width="8" height="8"/><rect x="4" y="16" width="8" height="8"/><rect x="16" y="16" width="8" height="8"/></svg>
+          <!-- Estilo de puntos -->
+          <div>
+            <p class="field-label" id="dots-label">Estilo de puntos</p>
+            <div class="segments segments-3" id="dotStyleButtons" role="group" aria-labelledby="dots-label">
+              <button type="button" class="segment style-btn active" aria-pressed="true" data-style="square">
+                <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="8" height="8"/><rect x="16" y="4" width="8" height="8"/><rect x="4" y="16" width="8" height="8"/><rect x="16" y="16" width="8" height="8"/></svg>
                 <span>Clásico</span>
               </button>
-              <button class="style-btn" aria-pressed="false" data-style="rounded" title="Redondeado">
-                <svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="4" width="8" height="8" rx="2"/><rect x="16" y="4" width="8" height="8" rx="2"/><rect x="4" y="16" width="8" height="8" rx="2"/><rect x="16" y="16" width="8" height="8" rx="2"/></svg>
+              <button type="button" class="segment style-btn" aria-pressed="false" data-style="rounded">
+                <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="2"/><rect x="16" y="4" width="8" height="8" rx="2"/><rect x="4" y="16" width="8" height="8" rx="2"/><rect x="16" y="16" width="8" height="8" rx="2"/></svg>
                 <span>Suave</span>
               </button>
-              <button class="style-btn" aria-pressed="false" data-style="dots" title="Círculos">
-                <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="8" cy="8" r="4"/><circle cx="20" cy="8" r="4"/><circle cx="8" cy="20" r="4"/><circle cx="20" cy="20" r="4"/></svg>
+              <button type="button" class="segment style-btn" aria-pressed="false" data-style="dots">
+                <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><circle cx="8" cy="8" r="4"/><circle cx="20" cy="8" r="4"/><circle cx="8" cy="20" r="4"/><circle cx="20" cy="20" r="4"/></svg>
                 <span>Círculos</span>
               </button>
-              <button class="style-btn" aria-pressed="false" data-style="extra-rounded" title="Muy redondeado">
-                <svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="4" width="8" height="8" rx="4"/><rect x="16" y="4" width="8" height="8" rx="4"/><rect x="4" y="16" width="8" height="8" rx="4"/><rect x="16" y="16" width="8" height="8" rx="4"/></svg>
+              <button type="button" class="segment style-btn" aria-pressed="false" data-style="extra-rounded">
+                <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="4"/><rect x="16" y="4" width="8" height="8" rx="4"/><rect x="4" y="16" width="8" height="8" rx="4"/><rect x="16" y="16" width="8" height="8" rx="4"/></svg>
                 <span>Píldora</span>
               </button>
-              <button class="style-btn" aria-pressed="false" data-style="classy" title="Clásico angular">
-                <svg width="28" height="28" viewBox="0 0 28 28"><polygon points="4,4 12,4 12,10 6,12 4,12"/><polygon points="16,4 24,4 24,12 22,12 16,10"/><polygon points="4,16 6,16 12,18 12,24 4,24"/><polygon points="16,18 22,16 24,16 24,24 16,24"/></svg>
+              <button type="button" class="segment style-btn" aria-pressed="false" data-style="classy">
+                <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><polygon points="4,4 12,4 12,10 6,12 4,12"/><polygon points="16,4 24,4 24,12 22,12 16,10"/><polygon points="4,16 6,16 12,18 12,24 4,24"/><polygon points="16,18 22,16 24,16 24,24 16,24"/></svg>
                 <span>Angular</span>
               </button>
-              <button class="style-btn" aria-pressed="false" data-style="classy-rounded" title="Angular redondeado">
-                <svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="4" width="8" height="8" rx="3"/><rect x="16" y="4" width="8" height="8" rx="3"/><rect x="4" y="16" width="8" height="8" rx="3"/><rect x="16" y="16" width="8" height="8" rx="3"/></svg>
+              <button type="button" class="segment style-btn" aria-pressed="false" data-style="classy-rounded">
+                <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="3"/><rect x="16" y="4" width="8" height="8" rx="3"/><rect x="4" y="16" width="8" height="8" rx="3"/><rect x="16" y="16" width="8" height="8" rx="3"/></svg>
                 <span>Mixto</span>
               </button>
             </div>
           </div>
 
-          <!-- Corner style -->
-          <div class="option-group full-width">
-            <label class="option-label">Estilo de esquinas</label>
-            <div class="style-buttons" id="cornerStyleButtons" role="group" aria-label="Estilo de esquinas">
-              <button class="style-btn active" aria-pressed="true" data-style="square" title="Cuadrado">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="22" height="22"/><rect x="7" y="7" width="14" height="14"/></svg>
+          <!-- Estilo de esquinas -->
+          <div>
+            <p class="field-label" id="corners-label">Estilo de esquinas</p>
+            <div class="segments segments-3" id="cornerStyleButtons" role="group" aria-labelledby="corners-label">
+              <button type="button" class="segment style-btn active" aria-pressed="true" data-style="square">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="3" width="22" height="22"/><rect x="7" y="7" width="14" height="14"/></svg>
                 <span>Cuadrado</span>
               </button>
-              <button class="style-btn" aria-pressed="false" data-style="extra-rounded" title="Redondeado">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="22" height="22" rx="8"/><rect x="7" y="7" width="14" height="14" rx="4"/></svg>
+              <button type="button" class="segment style-btn" aria-pressed="false" data-style="extra-rounded">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="8"/><rect x="7" y="7" width="14" height="14" rx="4"/></svg>
                 <span>Redondo</span>
               </button>
-              <button class="style-btn" aria-pressed="false" data-style="dot" title="Círculo">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="14" cy="14" r="11"/><circle cx="14" cy="14" r="6"/></svg>
+              <button type="button" class="segment style-btn" aria-pressed="false" data-style="dot">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="14" cy="14" r="11"/><circle cx="14" cy="14" r="6"/></svg>
                 <span>Círculo</span>
               </button>
             </div>
           </div>
 
           <!-- Logo -->
-          <div class="option-group full-width">
-            <label class="option-label">Logo en el centro <span class="option-badge">Opcional</span></label>
+          <div>
+            <p class="field-label" id="logo-label">Logo en el centro (opcional)</p>
             <div class="logo-upload-area" id="logoUploadArea">
-              <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="file-input-hidden" aria-label="Seleccionar logo" />
-              <p class="field-error hidden" id="logoError" role="alert"></p>
+              <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="file-input-hidden" tabindex="-1" aria-labelledby="logo-label" />
               <div class="logo-upload-idle" id="logoUploadIdle">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                <span>Subir imagen (PNG, SVG, JPG)</span>
-                <button class="pick-logo-btn" id="pickLogoBtn" type="button">Seleccionar</button>
+                <button class="action-secondary pick-logo-btn" id="pickLogoBtn" type="button">Seleccionar imagen</button>
+                <span>PNG, JPG, WebP o SVG</span>
               </div>
               <div class="logo-upload-preview hidden" id="logoUploadPreview">
                 <img id="logoPreviewImg" src="" alt="Vista previa del logo" class="logo-preview-img" />
-                <div class="logo-preview-info">
-                  <span id="logoFileName" class="logo-file-name"></span>
-                  <button class="remove-logo-btn" id="removeLogoBtn" type="button">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    Quitar
-                  </button>
-                </div>
+                <span id="logoFileName" class="logo-file-name"></span>
+                <button class="action-secondary remove-logo-btn" id="removeLogoBtn" type="button">Quitar logo</button>
               </div>
             </div>
+            <p class="error-text hidden" id="logoError" role="alert"></p>
+            <p class="help">El logo no sale de tu equipo. El código usa corrección de errores alta para leerse aunque lleve logo.</p>
           </div>
 
+          <div class="form-footer">
+            <button class="action generate-btn" id="generateBtn" type="button">Generar QR</button>
+            <p class="help">Prueba el código con tu móvil antes de imprimirlo.</p>
+          </div>
         </div>
 
-        <button class="generate-btn" id="generateBtn">
-          <span class="btn-text">Generar QR</span>
-          <span class="btn-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
-          </span>
-        </button>
-      </div>
+        <!-- Vista previa del QR -->
+        <section class="gen-preview" aria-labelledby="preview-title">
+          <h2 id="preview-title" class="sr-only">Vista previa del código QR</h2>
 
-      <!-- QR Result -->
-      <div class="qr-result hidden" id="qrResult" aria-live="polite">
-        <div class="card qr-card">
-          <span class="hud hud-bl" aria-hidden="true">SCAN</span>
-          <div class="qr-card-header">
-            <span class="qr-status">
-              <span class="status-dot pulse"></span>
-              QR GENERADO &middot; NO CADUCA
-            </span>
-            <button class="icon-btn" id="editBtn" title="Editar" aria-label="Editar URL">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            </button>
-          </div>
-
-          <div class="qr-display-area">
-            <div class="qr-container" id="qrContainer">
-              <!-- qr-code-styling renders here -->
+          <div class="qr-placeholder">
+            <p class="signal">$ SEÑAL · ESPERANDO DATOS</p>
+            <div class="qr-frame">
+              <p>Escribe un enlace y pulsa «Generar QR» para ver el código.</p>
             </div>
           </div>
 
-          <div class="qr-url-display" id="qrUrlDisplay"></div>
-
-          <div class="action-buttons">
-            <button class="action-btn primary" id="downloadPngBtn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Descargar PNG
-            </button>
-            <button class="action-btn secondary" id="downloadSvgBtn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              SVG
-            </button>
-            <button class="action-btn secondary" id="copyUrlBtn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span id="copyBtnText" role="status">Copiar URL</span>
-            </button>
+          <div class="qr-result hidden" id="qrResult" aria-live="polite">
+            <div class="qr-result-head">
+              <p class="signal">$ QR GENERADO · NO CADUCA</p>
+              <button class="action-secondary icon-btn" id="editBtn" type="button" aria-label="Editar URL">Editar</button>
+            </div>
+            <div class="qr-frame qr-frame-result">
+              <div class="qr-container" id="qrContainer"></div>
+            </div>
+            <div class="qr-url-display" id="qrUrlDisplay"></div>
+            <div class="action-buttons">
+              <button class="action action-btn" id="downloadPngBtn" type="button">Descargar PNG</button>
+              <button class="action action-btn" id="downloadSvgBtn" type="button">Descargar SVG</button>
+              <button class="action-secondary action-btn" id="copyUrlBtn" type="button"><span id="copyBtnText" role="status">Copiar URL</span></button>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
 
-    <!-- Features -->
-    <section class="features-section" id="features">
-      <span class="hud hud-tl" aria-hidden="true">X:0000 Y:0420</span>
-      <span class="hud hud-br" aria-hidden="true">SCAN</span>
-      <div class="section-header">
-        <h2 class="section-title">¿Por qué <span class="gradient-text">rohdev / qr</span>?</h2>
-        <p class="section-subtitle">Sin complicaciones, sin trucos. Solo resultados.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">&#x221E;</div>
+    <!-- Características -->
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <p class="eyebrow">$ man qr</p>
+      <h2 id="features-heading" class="title-lg">Características</h2>
+      <p class="lead">Sin complicaciones ni trucos: un código QR que funciona y es tuyo.</p>
+      <ol class="cards">
+        <li class="card">
+          <p class="card-num">01</p>
           <h3>Sin caducidad</h3>
-          <p>El QR se genera en tu navegador. No hay servidor que pueda apagarse ni servicio que pueda cancelarte.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#x1F512;</div>
+          <p>El QR apunta directamente a tu enlace. No hay servidor que pueda apagarse ni servicio que pueda cancelarte.</p>
+        </li>
+        <li class="card">
+          <p class="card-num">02</p>
           <h3>100 % privado</h3>
-          <p>Tu URL nunca sale de tu dispositivo. Sin rastreos ni datos recopilados.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#x1F3A8;</div>
+          <p>La URL y el logo no salen de tu dispositivo. Sin rastreos ni datos recopilados.</p>
+        </li>
+        <li class="card">
+          <p class="card-num">03</p>
           <h3>Personalizable</h3>
-          <p>Estilos de puntos, esquinas, colores y logo propio. Descarga en PNG o SVG vectorial.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#x1F4F1;</div>
-          <h3>Responsive</h3>
-          <p>Funciona perfectamente en móviles, tablets y escritorio.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#x26A1;</div>
+          <p>Estilos de puntos y esquinas, colores y logo propio. Descarga en PNG o en SVG vectorial.</p>
+        </li>
+        <li class="card">
+          <p class="card-num">04</p>
+          <h3>En cualquier pantalla</h3>
+          <p>Funciona igual en móviles, tabletas y ordenadores.</p>
+        </li>
+        <li class="card">
+          <p class="card-num">05</p>
           <h3>Instantáneo</h3>
-          <p>Todo ocurre localmente en tu navegador. Cero esperas, cero colas.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#x1F195;</div>
+          <p>Todo ocurre en tu navegador. Sin esperas ni colas.</p>
+        </li>
+        <li class="card">
+          <p class="card-num">06</p>
           <h3>Gratis para siempre</h3>
-          <p>Sin planes de pago, sin freemium, sin límites. Completamente gratuito.</p>
-        </div>
-      </div>
+          <p>Sin planes de pago ni límites. Completamente gratuito.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- FAQ -->
-    <section class="faq-section" id="faq">
-      <span class="hud hud-tl" aria-hidden="true">X:0000 Y:0980</span>
-      <span class="hud hud-br" aria-hidden="true">SCAN</span>
-      <div class="section-header">
-        <h2 class="section-title">Preguntas <span class="gradient-text">frecuentes</span></h2>
-      </div>
+    <section class="section section-last" id="faq" aria-labelledby="faq-heading">
+      <p class="eyebrow">$ help --faq</p>
+      <h2 id="faq-heading" class="title-lg">Preguntas frecuentes</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary class="faq-question">¿El código QR caduca?</summary>
+          <summary class="faq-question">¿El código QR caduca? <span class="faq-plus" aria-hidden="true">+</span></summary>
           <p class="faq-answer">No. El QR apunta directamente a tu URL sin intermediarios. Funciona para siempre mientras la URL de destino exista.</p>
         </details>
         <details class="faq-item">
-          <summary class="faq-question">¿Mis datos están seguros?</summary>
-          <p class="faq-answer">Absolutamente. La URL y el logo que subas nunca salen de tu dispositivo. Todo ocurre localmente con JavaScript puro.</p>
+          <summary class="faq-question">¿Mis datos están seguros? <span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p class="faq-answer">Sí. La URL y el logo que subas no salen de tu dispositivo: todo se procesa en tu navegador y no usamos cookies.</p>
         </details>
         <details class="faq-item">
-          <summary class="faq-question">¿El logo afecta a la lectura del QR?</summary>
-          <p class="faq-answer">No. Los QR tienen corrección de errores nivel H (30%), lo que permite ocultar hasta un 30% de los datos. El logo ocupa menos de ese espacio, por lo que el QR sigue siendo perfectamente legible.</p>
+          <summary class="faq-question">¿El logo afecta a la lectura del QR? <span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p class="faq-answer">No debería. Los QR usan corrección de errores de nivel H (30 %), que permite tapar hasta un 30 % del código. El logo ocupa menos de ese espacio, así que el QR sigue siendo legible. Aun así, pruébalo con tu móvil antes de imprimirlo.</p>
         </details>
         <details class="faq-item">
-          <summary class="faq-question">¿Qué formatos puedo descargar?</summary>
-          <p class="faq-answer">PNG (ideal para imprimir y redes sociales) o SVG (vectorial, escalable sin perder calidad, perfecto para uso profesional).</p>
+          <summary class="faq-question">¿Qué formatos puedo descargar? <span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p class="faq-answer">PNG, ideal para redes sociales y documentos, o SVG, vectorial y escalable sin perder calidad, perfecto para imprimir.</p>
         </details>
         <details class="faq-item">
-          <summary class="faq-question">¿Puedo usar estos códigos QR comercialmente?</summary>
-          <p class="faq-answer">Sí. Los QR generados son tuyos al 100%, sin restricciones comerciales.</p>
+          <summary class="faq-question">¿Puedo usar estos códigos QR comercialmente? <span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p class="faq-answer">Sí. Los QR generados son tuyos al 100 %, sin restricciones comerciales.</p>
         </details>
       </div>
     </section>
